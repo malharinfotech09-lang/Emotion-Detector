@@ -1,53 +1,46 @@
-# EmotiSense — Emotion Detector using NLP & Emoji Mapping
+# EmotiSense — Emotion Detector with Animated Emoji Mapping
 
-A lightweight, responsive emotion detector built with Python, basic natural language processing, and an interactive animated web interface. It recognizes English emotion keywords and phrases, maps them to emojis, and displays a real-time emotion breakdown.
+A lightweight Python NLP application with a colourful, responsive web frontend. It detects emotions from English text and maps them to bouncing emojis in real time.
 
 ## Features
+- Live analysis and manual Detect button
+- Six emotions: joy, sadness, anger, fear, surprise and calm, with neutral fallback
+- Bouncing emojis, glowing gradient glass panels, rotating rings, confetti bursts, animated score bars
+- Interactive samples, live word and character counts, matched keyword chips
+- Shared weighted keyword lexicon with phrase matching, basic negation and intensifiers
+- Responsive layout and reduced-motion support
+- Local Python API and a JavaScript fallback for GitHub Pages
 
-- Live analysis as you type, plus a manual Analyze button.
-- Six emotions: joy, sadness, anger, fear, surprise and calm; neutral fallback.
-- Animated emoji, animated score bars and interactive example prompts.
-- Explainable keyword matches, basic negation handling and intensity weighting.
-- Mobile-friendly layout and reduced-motion support.
-- Python JSON API with zero third-party dependencies.
-- Static browser fallback that supports GitHub Pages.
-
-## Run locally
-
-Requires Python 3.9 or later.
+## Run locally (Python 3.9+)
+No third-party dependencies required.
 
 ```bash
 python app.py
 ```
 
-Open [http://localhost:8000](http://localhost:8000). To use a different port, run `python app.py --port 8080`.
+Open http://localhost:8000 in your browser. To use another port: `python app.py --port 8080`.
 
-## GitHub Pages demo
+## Push to GitHub
 
-1. Create an empty GitHub repository, then push this project's contents to it.
-2. Open the repository's **Settings → Pages**.
-3. Choose **Deploy from a branch**, select `main` and the `/docs` folder, and save.
-4. Open the published URL when GitHub Pages finishes deploying.
-
-GitHub Pages serves static files and cannot execute Python. The demo uses the JavaScript implementation with the same lexicon; running `app.py` locally also calls the Python API.
-
-## How detection works
-
-1. Normalize and tokenize the English text.
-2. Match words and multiword phrases using the shared weighted lexicon.
-3. Skip matches with nearby negation and increase weights with intensifiers.
-4. Sum weights for each emotion and choose the highest-scoring category.
-5. Return the emoji and each category's share of matched keyword weight.
-
-The percentages are heuristic weight shares, **not calibrated model confidence or psychological measurements**. The detector may miss sarcasm, context, unfamiliar slang, or nuanced mixed emotions. Text with no matches is classified as neutral. Ties use a fixed lexicon order. Text isn't stored by this project.
-
-## Example API request
+Create an empty repository named `emotion-detector` on GitHub. In the extracted project folder:
 
 ```bash
-curl -X POST http://localhost:8000/api/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"text":"I am so happy today!"}'
+git init
+git add .
+git commit -m "Build colourful animated NLP emotion detector"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/emotion-detector.git
+git push -u origin main
 ```
+
+Replace YOUR_USERNAME with your own GitHub username.
+
+## Deploy a free GitHub Pages demo
+
+In the GitHub repository, go to Settings → Pages. Choose Deploy from a branch, select main and /docs, then save. GitHub Pages only serves static frontend files, so its demo runs the browser-based detector. The local Python server calls the Python API and shares the same lexicon.
+
+## API
+POST /api/analyze with JSON `{"text":"I feel happy and excited!"}` returns the dominant emotion, emoji, weight shares and matched keywords.
 
 ## Tests
 
@@ -55,34 +48,15 @@ curl -X POST http://localhost:8000/api/analyze \
 python -m unittest discover -s tests -v
 ```
 
-## Repository structure
+## How it works and limitations
 
-```
-emotion-detector/
-├── app.py              # Local development server and JSON API
-├── detector.py         # Python NLP engine
-├── docs/
-│   ├── index.html      # Interactive frontend
-│   ├── style.css       # Responsive design and animation
-│   ├── app.js          # UI logic + static fallback
-│   └── lexicon.json    # Shared keyword lexicon
-├── tests/
-│   └── test_detector.py
-├── .gitignore
-└── README.md
-```
+The engine normalizes and tokenizes English, matches weighted keywords and phrases, checks nearby negations and intensifiers, and scores each emotion. The percentages show each emotion's share of matched keyword weight, not model confidence or a psychological measurement. It cannot reliably detect sarcasm, nuance, or unfamiliar slang. Ties use lexicon order. Text is not stored.
 
-## Push to GitHub
-
-Create an empty repository named `emotion-detector` on GitHub, then run these commands inside the extracted project folder:
-
-```bash
-git init
-git add .
-git commit -m "Build interactive NLP emotion detector"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/emotion-detector.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
+## Files
+- app.py — Python HTTP server and API
+- detector.py — Python NLP scoring engine
+- docs/index.html — frontend
+- docs/style.css — colourful UI and animation
+- docs/app.js — real-time input, animation and browser fallback
+- docs/lexicon.json — shared lexicon
+- tests/test_detector.py — NLP unit tests

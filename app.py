@@ -1,4 +1,4 @@
-"""Run the interactive detector and JSON API using only Python's standard library."""
+"""Start the local UI and emotion analysis API without external dependencies."""
 import argparse
 import json
 from functools import partial
@@ -16,15 +16,15 @@ class Handler(SimpleHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length < 1 or length > 32000:
-                raise ValueError("Invalid request length.")
-            payload = json.loads(self.rfile.read(length))
-            text = payload.get("text") if isinstance(payload, dict) else None
+            if not 1 <= length <= 32000:
+                raise ValueError("Invalid length")
+            data = json.loads(self.rfile.read(length))
+            text = data.get("text") if isinstance(data, dict) else None
             if not isinstance(text, str) or len(text) > 2000:
-                raise ValueError("Provide text with at most 2,000 characters.")
+                raise ValueError("Invalid text")
             self.reply(200, detect_emotion(text))
         except (ValueError, UnicodeError):
-            self.reply(400, {"error": "Provide valid JSON with a text field of up to 2,000 characters."})
+            self.reply(400, {"error": "Provide JSON with a text string of up to 2,000 characters."})
 
     def reply(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, directory=str(ROOT / "docs")))
-    print(f"Emotion Detector running at http://127.0.0.1:{args.port}", flush=True)
+    print(f"EmotiSense: http://localhost:{args.port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

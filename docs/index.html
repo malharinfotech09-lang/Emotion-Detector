@@ -1,51 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5fb">
-<title>EmotiSense — Emotion Detector</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201443">
+<title>EmotiSense — Feel the emotion.</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<a class="brand" href="./"><span class="brand-mark">✦</span><span>emoti<span class="purple">sense.</span></span></a>
-<span class="nav-meta"><span class="live-dot"></span> Live emotion analysis</span>
-</div></header>
+<header><a class="brand" href="./"><span>✦</span> emotisense.</a><div class="live"><i></i> Live analysis</div></header>
 <main>
 <section class="hero">
-<div class="eyebrow"><span>✳</span> NLP · EMOJI MAPPING</div>
-<h1>Every word has<br><em>a feeling.</em></h1>
-<p>Turn your thoughts into emotions. Type anything and watch our lightweight NLP engine find the feeling behind your words.</p>
+<div class="eyebrow">✦ NLP · EMOJI MAPPING</div>
+<h1>Feel the <span>emotion.</span></h1>
+<p>Your words. Your feelings. Animated.</p>
 </section>
-<section class="workspace" aria-label="Emotion analysis">
+<section class="layout">
 <div class="panel input-panel">
-<div class="panel-head"><span class="step-icon">✎</span><div><h2>What's on your mind?</h2><p>Write or paste some text below.</p></div></div>
-<div class="textarea-wrap"><label class="sr-only" for="message">Text to analyze</label><textarea id="message" maxlength="2000" placeholder="I've had such a wonderful day, and I'm so excited about what's next..." spellcheck="true"></textarea><div class="editor-footer"><span id="wordCount">0 words</span><span id="charCount">0 / 2,000</span></div></div>
-<div class="controls"><button id="analyze" class="primary">Analyze emotion <span>→</span></button><button id="clear" class="secondary">Clear</button></div>
-<div class="samples"><p>Try an example</p><div class="sample-list">
-<button data-text="I'm so happy and excited! Today was absolutely amazing.">😄 Joy</button>
-<button data-text="I feel lonely and disappointed. I really miss my friends.">😢 Sadness</button>
-<button data-text="I'm furious and so frustrated by this unfair situation.">😡 Anger</button>
-<button data-text="I'm nervous and worried about tomorrow.">😨 Fear</button>
-<button data-text="Wow! I am shocked. I didn't expect this!">😲 Surprise</button>
-<button data-text="I feel peaceful and relaxed, completely at ease.">😌 Calm</button>
-</div></div>
+<div class="heading"><div class="symbol">✎</div><div><h2>Express yourself</h2><p>What's on your mind?</p></div></div>
+<label class="sr-only" for="message">Text to analyze</label>
+<textarea id="message" maxlength="2000" placeholder="Type how you're feeling..." spellcheck="true">I am so happy and excited today!</textarea>
+<div class="counts"><span id="wordCount">0 words</span><span id="charCount">0 / 2,000</span></div>
+<button class="analyze" id="analyze">✦ Detect emotion <span>→</span></button>
+<button id="clear" class="clear">Clear text</button>
+<div class="examples"><h3>Try an emotion</h3><div id="samples" class="samples"></div></div>
 </div>
-<div class="panel result-panel" id="resultPanel">
-<div class="panel-head"><span class="step-icon result-icon">✦</span><div><h2>Emotion detected</h2><p>Your text, translated into a feeling.</p></div><span class="result-tag" id="resultTag">READY</span></div>
-<div class="emotion-stage" id="stage">
-<span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
-<div class="emoji" id="emoji" aria-hidden="true">💭</div>
-</div>
-<div class="emotion-copy" aria-live="polite"><h3 id="emotionName">Waiting for words</h3><p id="emotionDescription">Type a thought to discover its emotion.</p></div>
-<div class="score-section"><div class="score-heading"><h4>Emotion breakdown</h4><span id="signal">No text yet</span></div><div id="bars"></div></div>
-<div class="keywords" id="keywords" hidden><h4>Matched keywords</h4><div id="keywordList"></div></div>
+<div class="panel result-panel" id="result">
+<div class="heading"><div class="symbol result-symbol">✦</div><div><h2>Detected emotion</h2><p>Your words in colour.</p></div><div id="status" class="status">READY</div></div>
+<div class="stage" id="stage"><div class="ring"></div><div class="ring two"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span><div class="emoji" id="emoji" aria-hidden="true">💭</div></div>
+<div class="emotion-copy" aria-live="polite"><h2 id="emotionName">Waiting for words</h2><p id="emotionDescription">Type something to discover its emotion.</p></div>
+<div class="scores"><div class="section-title"><h3>Emotion breakdown</h3><span id="signal">No text</span></div><div id="bars"></div></div>
+<div class="keywords" id="keywords" hidden><h3>Matched keywords</h3><div id="keywordList"></div></div>
 </div>
 </section>
-<section class="moods"><div class="mood-heading"><h2>Six emotions. Endless expressions.</h2><p>Recognize the patterns behind everyday language.</p></div><div id="moodGrid" class="mood-grid"></div></section>
-<footer><span><strong>emotisense.</strong> &nbsp; A lightweight NLP project</span><span>Python · Keyword recognition · Emoji mapping</span></footer>
+<footer><span>✦ EmotiSense · Python &amp; NLP</span><span>Keyword weight, not model confidence.</span></footer>
 </main>
 </body>
 </html>

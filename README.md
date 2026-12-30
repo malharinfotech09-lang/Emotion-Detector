@@ -1,11 +1,11 @@
-# EmotiSense — Emotion Detector with Animated Emoji Mapping
+# EmotiSense — Neon Arcade Emotion Detector
 
-A lightweight Python NLP application with a colourful, responsive web frontend. It detects emotions from English text and maps them to bouncing emojis in real time.
+A lightweight Python NLP application with a midnight-black, electric-lime, responsive web frontend. It detects emotions from English text and maps them to bouncing emojis in real time.
 
 ## Features
 - Live analysis and manual Detect button
 - Six emotions: joy, sadness, anger, fear, surprise and calm, with neutral fallback
-- Bouncing emojis, glowing gradient glass panels, rotating rings, confetti bursts, animated score bars
+- Bouncing emojis, emotion-specific neon glow, rotating rings, confetti bursts, animated score bars
 - Interactive samples, live word and character counts, matched keyword chips
 - Shared weighted keyword lexicon with phrase matching, basic negation and intensifiers
 - Responsive layout and reduced-motion support
@@ -22,18 +22,20 @@ Open http://localhost:8000 in your browser. To use another port: `python app.py 
 
 ## Push to GitHub
 
-Create an empty repository named `emotion-detector` on GitHub. In the extracted project folder:
+To update the existing Emotion-Detector repository without cloning, extract this ZIP into a new empty folder (the folder should contain app.py and docs/ directly). Open it in VS Code and run:
 
 ```bash
-git init
-git add .
-git commit -m "Build colourful animated NLP emotion detector"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/emotion-detector.git
+git init -b main
+git remote add origin https://github.com/malharinfotech09-lang/Emotion-Detector.git
+git fetch origin
+git reset --mixed origin/main
+git add app.py detector.py README.md .gitignore docs/index.html docs/style.css docs/app.js docs/lexicon.json tests/test_detector.py
+git diff --cached --stat
+git commit -m "Upgrade EmotiSense to Neon Arcade"
 git push -u origin main
 ```
 
-Replace YOUR_USERNAME with your own GitHub username.
+Only use the reset command in a freshly extracted folder. Stage the listed files only: the original repository may contain other tracked files absent from this ZIP. Do not use git add . or force-push in this workflow.
 
 ## Deploy a free GitHub Pages demo
 

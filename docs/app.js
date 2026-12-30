@@ -82,7 +82,7 @@ async function analyze(force=false){
 function sample(text){message.value=text;clearTimeout(timer);analyze(true);}
 async function init(){
   try{
-    const response=await fetch("./lexicon.json");if(!response.ok)throw Error("Lexicon unavailable");
+    const response=await fetch("./lexicon.json?v=4");if(!response.ok)throw Error("Lexicon unavailable");
     lexicon=await response.json();
     entries=Object.entries(lexicon).flatMap(([emotion,mood])=>Object.entries(mood.words).map(([word,weight])=>({phrase:word.split(" "),emotion,weight}))).sort((a,b)=>b.phrase.length-a.phrase.length);
     for(const key of keys()){

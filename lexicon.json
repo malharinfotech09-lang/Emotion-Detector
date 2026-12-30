@@ -1,0 +1,9 @@
+{
+  "joy":{"label":"Joy","emoji":"😄","color":"#ffd166","description":"Your words radiate happiness and positive energy.","words":{"happy":2,"excited":2,"amazing":2,"love":2,"joy":2,"wonderful":2,"grateful":2,"fantastic":2,"glad":2,"awesome":2,"proud":2,"great":1,"good":1,"thrilled":3,"delighted":2,"laugh":1,"celebrate":2,"over the moon":3,"can't wait":3}},
+  "sadness":{"label":"Sadness","emoji":"😢","color":"#66bcff","description":"Your words suggest sadness or disappointment.","words":{"sad":2,"lonely":2,"hurt":2,"crying":2,"cry":2,"heartbroken":3,"unhappy":2,"disappointed":2,"miserable":3,"grief":3,"miss":1,"lost":1,"upset":2,"hopeless":3,"broken heart":3,"feel alone":3}},
+  "anger":{"label":"Anger","emoji":"😡","color":"#ff657e","description":"Your words express anger and frustration.","words":{"angry":2,"furious":3,"hate":2,"frustrated":2,"annoyed":2,"mad":2,"rage":3,"irritated":2,"unfair":1,"ridiculous":2,"fed up":3,"can't stand":3,"sick of":3}},
+  "fear":{"label":"Fear","emoji":"😨","color":"#b496ff","description":"Your words convey fear or uncertainty.","words":{"scared":2,"anxious":2,"nervous":2,"fear":2,"worried":2,"terrified":3,"panic":3,"afraid":2,"stressed":2,"overwhelmed":2,"uneasy":2,"freaking out":3}},
+  "surprise":{"label":"Surprise","emoji":"😲","color":"#ff9d57","description":"Your words express something unexpected.","words":{"wow":2,"shocked":3,"surprised":2,"unexpected":2,"unbelievable":2,"stunned":3,"astonished":3,"surprise":2,"speechless":2,"no way":3,"didn't expect":3,"oh my god":3}},
+  "calm":{"label":"Calm","emoji":"😌","color":"#51e2b7","description":"Your words reflect peace and relaxation.","words":{"calm":2,"peaceful":2,"relaxed":2,"comfortable":1,"serene":2,"content":2,"relieved":2,"tranquility":2,"peace":2,"at ease":3,"chill":2,"balanced":1,"fine":1,"okay":1}},
+  "neutral":{"label":"Neutral","emoji":"😐","color":"#adbacd","description":"No strong emotional keywords were detected.","words":{}}
+}

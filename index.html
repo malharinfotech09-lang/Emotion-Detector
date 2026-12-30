@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12121c">
+<title>EmotiSense — What are you feeling?</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="app.js?v=4" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span class="brand-face">☺</span> emoti<span>sense.</span></a><div class="live"><i></i> Live detector</div></header>
+<main>
+<section class="hero">
+<div class="hero-doodle d1" aria-hidden="true">✳</div><div class="hero-doodle d2" aria-hidden="true">♥</div>
+<h1>Catch a <em>feeling.</em></h1>
+<p>Drop a thought below and watch your mood come to life.</p>
+</section>
+<section class="layout">
+<div class="panel input-panel">
+<div class="heading"><div class="symbol">✏️</div><div><h2>What's on your mind?</h2><p>Write a sentence about how you feel.</p></div></div>
+<label class="sr-only" for="message">Text to analyze</label>
+<textarea id="message" maxlength="2000" placeholder="Today I feel happy because..." spellcheck="true">I am so happy and excited today!</textarea>
+<div class="counts"><span id="wordCount">0 words</span><span id="charCount">0 / 2,000</span></div>
+<div class="actions"><button class="analyze" id="analyze">Find my emotion <span>→</span></button><button id="clear" class="clear">Clear</button></div>
+<div class="examples"><h3>Or try a feeling</h3><div id="samples" class="samples"></div></div>
+</div>
+<div class="panel result-panel" id="result">
+<div class="heading"><div class="symbol result-symbol">✨</div><div><h2>Your emoji</h2><p>Discover the emotion in your words.</p></div><div id="status" class="status">READY</div></div>
+<div class="stage" id="stage"><div class="ring"></div><div class="ring two"></div><span class="spark s1">✦</span><span class="spark s2">✿</span><span class="spark s3">✦</span><span class="spark s4">♥</span><div class="ground"></div><div class="emoji" id="emoji" aria-hidden="true">💭</div></div>
+<div class="emotion-copy" aria-live="polite"><h2 id="emotionName">Waiting for words</h2><p id="emotionDescription">Type something to discover its emotion.</p></div>
+<div class="scores"><div class="section-title"><h3>Feeling mix</h3><span id="signal">No text</span></div><div id="bars"></div></div>
+<div class="keywords" id="keywords" hidden><h3>Words that stood out</h3><div id="keywordList"></div></div>
+</div>
+</section>
+<footer><span>EmotiSense · Real-time emotion mapping</span><span>Keyword-based NLP · Not a psychological assessment</span></footer>
+</main>
+</body>
+</html>
